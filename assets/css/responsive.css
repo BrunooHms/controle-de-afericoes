@@ -1,0 +1,36 @@
+
+@media (max-width: 480px) {
+
+    .app-container {
+        padding: 13px;
+    }
+
+    .app-header h1 {
+        font-size: 22px;
+    }
+
+    .section-card {
+        padding: 15px;
+    }
+
+    .stat-card {
+        padding: 13px;
+    }
+
+    .stat-card strong {
+        font-size: 24px;
+    }
+
+}
+
+@media (max-width: 350px) {
+
+    .stat-card strong {
+        font-size: 21px;
+    }
+
+    .status-tag {
+        font-size: 9px;
+    }
+
+}

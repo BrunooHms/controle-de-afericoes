@@ -1,0 +1,430 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101827">
+
+    <title>Controle de Aferições</title>
+
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+
+    <script type="module" src="assets/js/app.js"></script>
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- CABEÇALHO -->
+        <header class="app-header">
+
+            <div>
+                <span class="header-label">
+                    GESTÃO DE PRODUTIVIDADE
+                </span>
+
+                <h1>Controle de Aferições</h1>
+
+                <p id="demand-name">
+                    MALHAS - IM BARREIRO
+                </p>
+            </div>
+
+            <div class="header-actions">
+
+                <!-- SELETOR DE REGIONAIS -->
+                <div class="regional-selector">
+                    <label for="regional-select">Regional ativa</label>
+                    <select id="regional-select" aria-label="Selecionar regional">
+                        <option value="regional-oeste">Regional Oeste</option>
+                    </select>
+                </div>
+
+                <div class="header-date" id="current-date"></div>
+
+                <button
+                    type="button"
+                    id="toggle-settings"
+                    class="settings-button"
+                    aria-label="Abrir configurações"
+                    title="Configurações">
+                    ⚙
+                </button>
+
+            </div>
+
+        </header>
+
+        <main>
+
+            <!-- ACESSO À AFERIÇÃO DE PASSEIOS -->
+            <section class="section-card">
+
+                <div class="section-heading">
+                    <h2>Ferramentas de aferição</h2>
+                </div>
+
+                <button type="button" id="open-sidewalk" class="btn-primary full-width">
+                    📏 Aferição de passeios
+                </button>
+
+            </section>
+
+            <!-- DASHBOARD -->
+            <section class="section-card">
+
+                <div class="section-heading">
+                    <h2>Visão geral</h2>
+
+                    <span class="status-tag">
+                        Em andamento
+                    </span>
+                </div>
+
+                <div class="stats-grid">
+
+                    <article class="stat-card">
+                        <span>Malhas realizadas</span>
+                        <strong class="green" id="total-malhas">0</strong>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>Vias realizadas</span>
+                        <strong class="blue" id="total-vias">0</strong>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>Malhas restantes</span>
+                        <strong class="orange" id="remaining-malhas">125</strong>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>Vias restantes</span>
+                        <strong class="orange" id="remaining-vias">42</strong>
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- PROGRESSO GERAL -->
+            <section class="section-card">
+
+                <h2>Progresso geral</h2>
+
+                <div class="progress-group">
+
+                    <div class="progress-header">
+                        <span>Malhas</span>
+                        <strong id="progress-malhas-text">0 / 125</strong>
+                    </div>
+
+                    <div class="progress-track">
+                        <div id="progress-malhas" class="progress-fill" style="width: 0%"></div>
+                    </div>
+
+                </div>
+
+                <div class="progress-group">
+
+                    <div class="progress-header">
+                        <span>Vias</span>
+                        <strong id="progress-vias-text">0 / 42</strong>
+                    </div>
+
+                    <div class="progress-track">
+                        <div id="progress-vias" class="progress-fill blue" style="width: 0%"></div>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- PRODUÇÃO DIÁRIA -->
+            <section class="section-card">
+
+                <h2>Produção diária</h2>
+
+                <label for="selected-date">
+                    Data da aferição
+                </label>
+
+                <input type="date" id="selected-date">
+
+                <div class="stats-grid daily-grid">
+
+                    <article class="stat-card">
+                        <span>Malhas hoje</span>
+                        <strong class="green" id="daily-malhas">0</strong>
+                    </article>
+
+                    <article class="stat-card">
+                        <span>Vias hoje</span>
+                        <strong class="blue" id="daily-vias">0</strong>
+                    </article>
+
+                </div>
+
+                <div class="progress-group">
+
+                    <div class="progress-header">
+                        <span>Meta diária de malhas</span>
+                        <strong id="daily-malhas-text">0 / 42</strong>
+                    </div>
+
+                    <div class="progress-track">
+                        <div id="daily-malhas-progress" class="progress-fill" style="width: 0%"></div>
+                    </div>
+
+                </div>
+
+                <div class="progress-group">
+
+                    <div class="progress-header">
+                        <span>Meta diária de vias</span>
+                        <strong id="daily-vias-text">0 / 15</strong>
+                    </div>
+
+                    <div class="progress-track">
+                        <div id="daily-vias-progress" class="progress-fill blue" style="width: 0%"></div>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- CADASTRO DE RUAS -->
+            <section class="section-card">
+
+                <h2>Registrar nova rua</h2>
+
+                <form id="street-form">
+
+                    <label for="street-name">
+                        Nome da rua
+                    </label>
+
+                    <input type="text" id="street-name" placeholder="Ex.: Rua Atalanta" required>
+
+                    <!-- CLASSIFICAÇÃO DA RUA -->
+                    <label for="street-type">
+                        Classificação da rua
+                    </label>
+
+                    <select id="street-type" required>
+                        <option value="standard">
+                            Rua padrão
+                        </option>
+
+                        <option value="risk">
+                            Área de risco
+                        </option>
+
+                        <option value="no-standard-span">
+                            Sem vão padrão
+                        </option>
+                    </select>
+
+                    <!-- QUANTIDADE DE MALHAS -->
+                    <label for="street-quantity">
+                        Quantidade de malhas
+                    </label>
+
+                    <div class="form-row">
+
+                        <input type="number" id="street-quantity" min="0" step="1" placeholder="Ex.: 11" required>
+
+                        <button type="submit" class="btn-primary">
+                            Adicionar
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- LISTA DE RUAS -->
+            <section class="section-card">
+
+                <div class="section-heading">
+
+                    <h2>Ruas registradas</h2>
+
+                    <span id="street-count" class="muted-text">
+                        0 vias
+                    </span>
+
+                </div>
+
+                <div id="street-list">
+
+                    <p class="empty-message">
+                        Nenhuma rua registrada nesta data.
+                    </p>
+
+                </div>
+
+                <div class="total-row">
+
+                    <strong>Total do dia</strong>
+
+                    <strong id="street-total">
+                        0 malhas
+                    </strong>
+
+                </div>
+
+            </section>
+
+            <!-- TELA DE AFERIÇÃO DE PASSEIOS -->
+            <section id="sidewalk-screen" class="sidewalk-screen hidden">
+
+                <!-- CABEÇALHO DA TELA -->
+                <header class="sidewalk-header">
+
+                    <button type="button" id="back-sidewalk" class="btn-back">
+                        <span>←</span> Voltar
+                    </button>
+
+                    <h2>Aferição de passeios</h2>
+
+                </header>
+
+                <!-- CARACTERÍSTICAS DO TRECHO -->
+                <section class="sidewalk-card">
+
+                    <h3>Características do trecho</h3>
+
+                    <div class="sidewalk-input-grid">
+
+                        <div>
+                            <label for="span-length">
+                                Tamanho do vão (metros)
+                            </label>
+
+                            <input type="number" id="span-length" min="0" step="0.1" placeholder="Ex.: 32">
+                        </div>
+
+                        <div>
+                            <label for="width-post">
+                                Largura lado do poste (metros)
+                            </label>
+
+                            <input type="number" id="width-post" min="0" step="0.1" placeholder="Ex.: 2.5">
+                        </div>
+
+                        <div>
+                            <label for="width-opposite">
+                                Largura lado oposto (metros)
+                            </label>
+
+                            <input type="number" id="width-opposite" min="0" step="0.1" placeholder="Ex.: 3.2">
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- PASSEIO DO MESMO LADO DO POSTE -->
+                <section class="sidewalk-card">
+
+                    <h3>Passeio do mesmo lado do poste</h3>
+
+                    <div id="post-side-measurements"></div>
+
+                </section>
+
+                <!-- PASSEIO DO LADO OPOSTO -->
+                <section class="sidewalk-card">
+
+                    <h3>Passeio do lado oposto</h3>
+
+                    <div id="opposite-side-measurements"></div>
+
+                </section>
+
+                <!-- AÇÕES -->
+                <div class="sidewalk-actions">
+
+                    <button type="button" id="lock-sidewalk" class="btn-lock-sidewalk" aria-pressed="false">
+                        🔓 Travar medidas dos passeios
+                    </button>
+
+                    <button type="button" id="clear-sidewalk" class="btn-clear-sidewalk">
+                        <span>🗑</span> Limpar medições
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- CONFIGURAÇÕES DA DEMANDA -->
+            <section id="settings-panel" class="settings-panel hidden">
+
+                <div class="section-heading">
+                    <h2>Configurações</h2>
+
+                    <button type="button" id="close-settings" class="btn-secondary">
+                        ← Voltar
+                    </button>
+                </div>
+
+                <h3>Identificação da demanda</h3>
+
+                <label for="setting-name">
+                    Nome da demanda
+                </label>
+
+                <input id="setting-name" type="text">
+
+                <h3>Quantidade inicial restante</h3>
+
+                <label for="setting-malhas">
+                    Malhas restantes
+                </label>
+
+                <input id="setting-malhas" type="number" min="0" step="1">
+
+                <label for="setting-vias">
+                    Ruas restantes
+                </label>
+
+                <input id="setting-vias" type="number" min="0" step="1">
+
+                <h3>Metas diárias</h3>
+
+                <label for="setting-daily-malhas">
+                    Meta diária de malhas
+                </label>
+
+                <input id="setting-daily-malhas" type="number" min="0" step="1">
+
+                <label for="setting-daily-vias">
+                    Meta diária de ruas
+                </label>
+
+                <input id="setting-daily-vias" type="number" min="0" step="1">
+
+                <button type="button" id="save-settings" class="btn-primary full-width">
+                    Salvar configurações
+                </button>
+
+            </section>
+
+        </main>
+
+        <footer>
+            Controle de Aferições · Versão 1.0
+        </footer>
+
+    </div>
+
+</body>
+
+</html>

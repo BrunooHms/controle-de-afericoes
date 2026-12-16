@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -47,11 +46,7 @@
 
                 <div class="header-date" id="current-date"></div>
 
-                <button
-                    type="button"
-                    id="toggle-settings"
-                    class="settings-button"
-                    aria-label="Abrir configurações"
+                <button type="button" id="toggle-settings" class="settings-button" aria-label="Abrir configurações"
                     title="Configurações">
                     ⚙
                 </button>
@@ -282,6 +277,7 @@
 
             </section>
 
+
             <!-- TELA DE AFERIÇÃO DE PASSEIOS -->
             <section id="sidewalk-screen" class="sidewalk-screen hidden">
 
@@ -304,26 +300,17 @@
                     <div class="sidewalk-input-grid">
 
                         <div>
-                            <label for="span-length">
-                                Tamanho do vão (metros)
-                            </label>
-
+                            <label for="span-length">Tamanho do vão (metros)</label>
                             <input type="number" id="span-length" min="0" step="0.1" placeholder="Ex.: 32">
                         </div>
 
                         <div>
-                            <label for="width-post">
-                                Largura lado do poste (metros)
-                            </label>
-
+                            <label for="width-post">Largura lado do poste (metros)</label>
                             <input type="number" id="width-post" min="0" step="0.1" placeholder="Ex.: 2.5">
                         </div>
 
                         <div>
-                            <label for="width-opposite">
-                                Largura lado oposto (metros)
-                            </label>
-
+                            <label for="width-opposite">Largura lado oposto (metros)</label>
                             <input type="number" id="width-opposite" min="0" step="0.1" placeholder="Ex.: 3.2">
                         </div>
 
@@ -331,23 +318,28 @@
 
                 </section>
 
-                <!-- PASSEIO DO MESMO LADO DO POSTE -->
-                <section class="sidewalk-card">
+                <!-- ÁREA DOS DOIS PASSEIOS -->
+                <div class="sidewalk-measurements-layout">
 
-                    <h3>Passeio do mesmo lado do poste</h3>
+                    <!-- PASSEIO DO MESMO LADO DO POSTE -->
+                    <section class="sidewalk-card sidewalk-measurement-card">
 
-                    <div id="post-side-measurements"></div>
+                        <h3>Passeio do mesmo lado do poste</h3>
 
-                </section>
+                        <div id="post-side-measurements"></div>
 
-                <!-- PASSEIO DO LADO OPOSTO -->
-                <section class="sidewalk-card">
+                    </section>
 
-                    <h3>Passeio do lado oposto</h3>
+                    <!-- PASSEIO DO LADO OPOSTO -->
+                    <section class="sidewalk-card sidewalk-measurement-card">
 
-                    <div id="opposite-side-measurements"></div>
+                        <h3>Passeio do lado oposto</h3>
 
-                </section>
+                        <div id="opposite-side-measurements"></div>
+
+                    </section>
+
+                </div>
 
                 <!-- AÇÕES -->
                 <div class="sidewalk-actions">
@@ -363,6 +355,7 @@
                 </div>
 
             </section>
+
 
             <!-- CONFIGURAÇÕES DA DEMANDA -->
             <section id="settings-panel" class="settings-panel hidden">

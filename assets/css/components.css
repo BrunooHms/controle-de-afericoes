@@ -797,5 +797,155 @@ input {
 }
 
 
+/* ========================================
+   LAYOUT VERTICAL DOS PASSEIOS
+======================================== */
+
+.sidewalk-measurements-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sidewalk-measurement-card {
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 0;
+    padding: 14px;
+}
+
+.sidewalk-measurement-card h3 {
+    margin-bottom: 12px;
+    font-size: 16px;
+}
+
+/* SETAS DENTRO DE CADA PASSEIO */
+.sidewalk-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin: 8px 0 12px;
+    padding: 8px;
+    background: #263449;
+    border: 1px solid #334155;
+    border-radius: 10px;
+}
+
+.navigation-arrow {
+    width: 42px;
+    height: 38px;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    background: #334155;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.navigation-arrow:hover:not(:disabled) {
+    background: #16a34a;
+    border-color: #16a34a;
+}
+
+.navigation-arrow:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.navigation-info {
+    min-width: 115px;
+    text-align: center;
+    color: #cbd5e1;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* CAMPOS NO PADRÃO ORIGINAL */
+.measurement-row {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    overflow: visible;
+    padding: 12px;
+    background: #263449;
+    border-radius: 10px;
+}
+
+.measurement-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    width: 100%;
+    min-width: 0;
+    gap: 8px;
+}
+
+.measurement-point {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.measurement-point label {
+    display: block;
+    width: 100%;
+    margin-bottom: 6px;
+    color: #cbd5e1;
+    font-size: 11px;
+    text-align: center;
+}
+
+.measurement-point input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 10px 5px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.measurement-point input:focus {
+    outline: none;
+    border-color: #16a34a;
+    box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.2);
+}
+
+/* SEGUNDA LINHA */
+.measurement-row .measurement-grid + .measurement-grid {
+    padding-top: 12px;
+    border-top: 1px solid #475569;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 480px) {
+    .sidewalk-measurement-card {
+        padding: 10px;
+    }
+
+    .measurement-row {
+        padding: 8px 5px;
+    }
+
+    .measurement-grid {
+        gap: 4px;
+    }
+
+    .measurement-point label {
+        font-size: 10px;
+    }
+
+    .measurement-point input {
+        padding: 9px 2px;
+        font-size: 12px;
+    }
+}
+
+
+
 
 

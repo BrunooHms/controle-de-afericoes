@@ -1,7 +1,6 @@
 
 export function setupSidewalk() {
 
-    // ELEMENTOS PRINCIPAIS
     const openButton = document.getElementById("open-sidewalk");
     const backButton = document.getElementById("back-sidewalk");
     const screen = document.getElementById("sidewalk-screen");
@@ -14,11 +13,8 @@ export function setupSidewalk() {
     const oppositeContainer = document.getElementById("opposite-side-measurements");
 
     const clearButton = document.getElementById("clear-sidewalk");
-
-    // NOVO BOTÃO DE TRAVAMENTO
     const lockButton = document.getElementById("lock-sidewalk");
 
-    // VALIDAR ELEMENTOS DO HTML
     if (
         !openButton || !backButton || !screen ||
         !spanInput || !postWidthInput || !oppositeWidthInput ||
@@ -28,10 +24,125 @@ export function setupSidewalk() {
         return;
     }
 
-    // ESTADO DO TRAVAMENTO
     let measurementsLocked = false;
 
-    // ATUALIZAR VISUAL DO BOTÃO
+    // ========================================
+    // NAVEGAÇÃO INDIVIDUAL POR PASSEIO
+    // ========================================
+
+    function createNavigation(container) {
+
+        const navigation = document.createElement("div");
+        navigation.className = "sidewalk-navigation";
+
+        const previousButton = document.createElement("button");
+        previousButton.type = "button";
+        previousButton.className = "navigation-arrow";
+        previousButton.textContent = "←";
+        previousButton.setAttribute("aria-label", "Campo anterior");
+
+        const info = document.createElement("span");
+        info.className = "navigation-info";
+        info.textContent = "Campo 0 de 0";
+
+        const nextButton = document.createElement("button");
+        nextButton.type = "button";
+        nextButton.className = "navigation-arrow";
+        nextButton.textContent = "→";
+        nextButton.setAttribute("aria-label", "Próximo campo");
+
+        navigation.append(previousButton, info, nextButton);
+
+        // COLOCAR AS SETAS DENTRO DO CARTÃO DO PASSEIO
+        container.parentElement.insertBefore(navigation, container);
+
+        let currentIndex = 0;
+
+        function getInputs() {
+            return [...container.querySelectorAll(".measurement-point input")];
+        }
+
+        function update() {
+            const inputs = getInputs();
+
+            if (inputs.length === 0) {
+                currentIndex = 0;
+                info.textContent = "Campo 0 de 0";
+                previousButton.disabled = true;
+                nextButton.disabled = true;
+                return;
+            }
+
+            currentIndex = Math.min(currentIndex, inputs.length - 1);
+
+            info.textContent = `Campo ${currentIndex + 1} de ${inputs.length}`;
+
+            previousButton.disabled = currentIndex === 0;
+            nextButton.disabled = currentIndex === inputs.length - 1;
+        }
+
+        function focusInput(index) {
+            const inputs = getInputs();
+
+            if (index < 0 || index >= inputs.length) return;
+
+            currentIndex = index;
+            inputs[index].focus();
+            inputs[index].select();
+
+            update();
+        }
+
+        previousButton.addEventListener("click", () => {
+            focusInput(currentIndex - 1);
+        });
+
+        nextButton.addEventListener("click", () => {
+            focusInput(currentIndex + 1);
+        });
+
+        container.addEventListener("focusin", event => {
+            if (!event.target.matches(".measurement-point input")) return;
+
+            const inputs = getInputs();
+            const index = inputs.indexOf(event.target);
+
+            if (index !== -1) {
+                currentIndex = index;
+                update();
+            }
+        });
+
+        return {
+            update,
+            reset() {
+                currentIndex = 0;
+                update();
+            }
+        };
+    }
+
+    const postNavigation = createNavigation(postContainer);
+    const oppositeNavigation = createNavigation(oppositeContainer);
+
+    // ========================================
+    // ABRIR E FECHAR
+    // ========================================
+
+    openButton.addEventListener("click", () => {
+        screen.classList.remove("hidden");
+        postNavigation.update();
+        oppositeNavigation.update();
+    });
+
+    backButton.addEventListener("click", () => {
+        screen.classList.add("hidden");
+    });
+
+    // ========================================
+    // TRAVAMENTO
+    // ========================================
+
     function updateLockButton() {
         if (!lockButton) return;
 
@@ -40,40 +151,43 @@ export function setupSidewalk() {
             : "🔓 Travar medidas dos passeios";
 
         lockButton.classList.toggle("active", measurementsLocked);
+
         lockButton.setAttribute(
             "aria-pressed",
             String(measurementsLocked)
         );
     }
 
-    // ABRIR A TELA
-    openButton.addEventListener("click", () => {
-        screen.classList.remove("hidden");
-    });
+    if (lockButton) {
+        lockButton.addEventListener("click", () => {
+            measurementsLocked = !measurementsLocked;
+            updateLockButton();
+        });
+    }
 
-    // VOLTAR AO DASHBOARD
-    backButton.addEventListener("click", () => {
-        screen.classList.add("hidden");
-    });
+    // ========================================
+    // FUNÇÕES AUXILIARES
+    // ========================================
 
-    // CONVERTER VALORES DECIMAIS
     function getNumericValue(value) {
         return Number(String(value).replace(",", "."));
     }
 
-    // CAPTURAR VALORES JÁ DIGITADOS
     function getPreviousValues(container) {
-        const previousValues = {};
+        const values = {};
 
         container.querySelectorAll("input").forEach(input => {
             const key = `${input.dataset.row}-${input.dataset.point}`;
-            previousValues[key] = input.value;
+            values[key] = input.value;
         });
 
-        return previousValues;
+        return values;
     }
 
-    // GERAR CINCO PONTOS DE MEDIÇÃO
+    // ========================================
+    // CRIAR PONTOS
+    // ========================================
+
     function createMeasurementRow(container, rowNumber, previousValues) {
 
         const grid = document.createElement("div");
@@ -88,6 +202,7 @@ export function setupSidewalk() {
             label.textContent = `Ponto ${i}`;
 
             const input = document.createElement("input");
+
             input.type = "number";
             input.min = "0";
             input.step = "any";
@@ -103,30 +218,35 @@ export function setupSidewalk() {
                 input.value = previousValues[key];
             }
 
-            label.appendChild(input);
-            point.appendChild(label);
+            point.append(label, input);
             grid.appendChild(point);
         }
 
         container.appendChild(grid);
     }
 
-    // GERAR A REPRESENTAÇÃO DO PASSEIO
-    function createSidewalk(container, width) {
+    // ========================================
+    // CRIAR PASSEIO
+    // ========================================
+
+    function createSidewalk(container, width, navigation) {
 
         const previousValues = getPreviousValues(container);
 
         container.replaceChildren();
 
-        if (width === "") return;
+        if (width === "") {
+            navigation.reset();
+            return;
+        }
 
         const numericWidth = getNumericValue(width);
 
         if (!Number.isFinite(numericWidth) || numericWidth <= 0) {
+            navigation.reset();
             return;
         }
 
-        // REPRESENTAÇÃO DO POSTE E SENTIDO DAS MARCAÇÕES
         const direction = document.createElement("div");
         direction.className = "measurement-direction";
 
@@ -141,9 +261,9 @@ export function setupSidewalk() {
         direction.append(pole, arrow);
         container.appendChild(direction);
 
-        // EXIBIR TAMANHO DO VÃO
         if (spanInput.value !== "") {
             const spanInfo = document.createElement("p");
+
             spanInfo.className = "measurement-span-info";
             spanInfo.textContent =
                 `Vão de referência: ${spanInput.value.replace(",", ".")} metros`;
@@ -151,38 +271,36 @@ export function setupSidewalk() {
             container.appendChild(spanInfo);
         }
 
-        // BLOCO DAS MEDIÇÕES
         const measurementsGroup = document.createElement("div");
         measurementsGroup.className = "measurement-row";
 
-        createMeasurementRow(
-            measurementsGroup,
-            1,
-            previousValues
-        );
+        createMeasurementRow(measurementsGroup, 1, previousValues);
 
         if (numericWidth >= 3) {
-            createMeasurementRow(
-                measurementsGroup,
-                2,
-                previousValues
-            );
+            createMeasurementRow(measurementsGroup, 2, previousValues);
         }
 
         container.appendChild(measurementsGroup);
+
+        navigation.reset();
     }
 
-    // ATUALIZAR LADO DO POSTE
     function updatePostSide() {
-        createSidewalk(postContainer, postWidthInput.value);
+        createSidewalk(
+            postContainer,
+            postWidthInput.value,
+            postNavigation
+        );
     }
 
-    // ATUALIZAR LADO OPOSTO
     function updateOppositeSide() {
-        createSidewalk(oppositeContainer, oppositeWidthInput.value);
+        createSidewalk(
+            oppositeContainer,
+            oppositeWidthInput.value,
+            oppositeNavigation
+        );
     }
 
-    // ATUALIZAR TEXTO DO VÃO
     function updateSpanInfo() {
         document.querySelectorAll(".measurement-span-info").forEach(info => {
             if (spanInput.value === "") {
@@ -194,55 +312,52 @@ export function setupSidewalk() {
         });
     }
 
-    // ATIVAR OU DESATIVAR TRAVAMENTO
-    if (lockButton) {
-        lockButton.addEventListener("click", () => {
-            measurementsLocked = !measurementsLocked;
-            updateLockButton();
-        });
-    }
+    // ========================================
+    // EVENTOS
+    // ========================================
 
-    // EVENTOS DOS CAMPOS
     postWidthInput.addEventListener("input", updatePostSide);
     oppositeWidthInput.addEventListener("input", updateOppositeSide);
     spanInput.addEventListener("input", updateSpanInfo);
 
+    // ========================================
     // LIMPAR AFERIÇÃO
+    // ========================================
+
     clearButton.addEventListener("click", () => {
 
         const confirmation = confirm(
             measurementsLocked
-                ? "Deseja limpar a distância do vão e os valores de lux, mantendo as larguras dos passeios?"
+                ? "Deseja limpar a distância do vão e os valores de Lux, mantendo as larguras dos passeios?"
                 : "Deseja limpar todos os campos desta aferição?"
         );
 
         if (!confirmation) return;
 
-        // LIMPAR DISTÂNCIA DO VÃO
         spanInput.value = "";
 
         if (measurementsLocked) {
 
-            // MANTER AS LARGURAS
-            // LIMPAR OS VALORES DE LUX
             postContainer.replaceChildren();
             oppositeContainer.replaceChildren();
 
-            // RECRIAR OS PONTOS VAZIOS
             updatePostSide();
             updateOppositeSide();
 
         } else {
 
-            // LIMPAR TUDO
             postWidthInput.value = "";
             oppositeWidthInput.value = "";
 
             postContainer.replaceChildren();
             oppositeContainer.replaceChildren();
+
+            postNavigation.reset();
+            oppositeNavigation.reset();
         }
     });
 
-    // ESTADO INICIAL DO BOTÃO
     updateLockButton();
+    postNavigation.update();
+    oppositeNavigation.update();
 }

@@ -946,6 +946,152 @@ input {
 }
 
 
+/* ========================================
+   AFERIÇÃO DE PASSEIOS - LAYOUT COMPACTO
+======================================== */
+
+/* Os passeios ficam sempre um abaixo do outro */
+.sidewalk-measurements-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin: 0;
+}
+
+/* Cartões mais compactos */
+.sidewalk-measurement-card {
+    margin: 0;
+    padding: 10px 9px;
+    border-radius: 12px;
+}
+
+/* Títulos dos passeios */
+.sidewalk-measurement-card h3 {
+    margin: 0 0 8px;
+    font-size: 14px;
+}
+
+/* Identificação do poste mais discreta */
+.sidewalk-measurement-card .measurement-direction {
+    margin: 5px 0 8px;
+    gap: 7px;
+}
+
+.sidewalk-measurement-card .measurement-pole {
+    padding: 6px 8px;
+    font-size: 11px;
+}
+
+.sidewalk-measurement-card .measurement-arrow {
+    font-size: 11px;
+}
+
+/* Informação do vão */
+.sidewalk-measurement-card .measurement-span-info {
+    margin: 5px 0;
+    font-size: 11px;
+}
+
+/* Área dos campos */
+.sidewalk-measurement-card .measurement-row {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 7px 4px;
+    overflow: visible;
+}
+
+/* Cinco pontos ocupando toda a largura */
+.sidewalk-measurement-card .measurement-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 5px;
+    width: 100%;
+    min-width: 0;
+}
+
+/* Identificação dos pontos */
+.sidewalk-measurement-card .measurement-point label {
+    margin-bottom: 4px;
+    font-size: 10px;
+    text-align: center;
+}
+
+/* Campos de Lux */
+.sidewalk-measurement-card .measurement-point input {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 10px 2px;
+    border-radius: 7px;
+    text-align: center;
+    font-size: 13px;
+}
+
+/* ========================================
+   SETAS DE NAVEGAÇÃO ENTRE PASSEIOS
+======================================== */
+
+.sidewalk-switch-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 32px;
+    margin: 3px auto;
+    padding: 0;
+    border: 1px solid #16a34a;
+    border-radius: 9px;
+    background: #14532d;
+    color: #ffffff;
+    font-size: 23px;
+    font-weight: bold;
+    line-height: 1;
+    cursor: pointer;
+    transition: background .2s, transform .15s;
+}
+
+.sidewalk-switch-button:hover {
+    background: #166534;
+}
+
+.sidewalk-switch-button:active {
+    transform: scale(.93);
+}
+
+/* Aproximar o segundo passeio */
+.sidewalk-measurements-layout > .sidewalk-measurement-card + .sidewalk-measurement-card {
+    margin-top: 0;
+}
+
+/* Ações no final */
+.sidewalk-actions {
+    margin: 12px 0 20px;
+}
+
+/* Ajustes para celulares menores */
+@media (max-width: 380px) {
+    .sidewalk-measurement-card {
+        padding: 8px 6px;
+    }
+
+    .sidewalk-measurement-card .measurement-grid {
+        gap: 3px;
+    }
+
+    .sidewalk-measurement-card .measurement-point input {
+        padding: 9px 1px;
+        font-size: 12px;
+    }
+
+    .sidewalk-measurement-card .measurement-point label {
+        font-size: 9px;
+    }
+}
+
+
+
 
 
 
